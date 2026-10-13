@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/Hush.png" type="image/png">
+  <title>Hush | A calm focus timer</title>
+  <meta name="description" content="Hush is a calm focus timer. One tap to start, nothing to configure, nothing that shouts at you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="#top" class="logo">hush<span>.</span></a>
+      <nav class="links" id="links" aria-label="Main">
+        <a href="#top">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="bar-right">
+        <a href="#join" class="btn btn-solid btn-sm">Get early access</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">A focus timer for people who think for a living</p>
+            <h1 class="mega">Focus,<br>quietly.</h1>
+            <p class="lead">Hush is the timer that gets out of your way. One tap to start, no streaks to protect, nothing that pings you back into guilt.</p>
+            <div class="row">
+              <a href="#join" class="btn btn-solid">Get early access</a>
+              <a href="#how" class="btn btn-line">See how it works</a>
+            </div>
+            <p class="small muted">Try the timer on the right. It is the real thing.</p>
+          </div>
+
+          <!-- working timer demo -->
+          <div class="timer invert" id="timer">
+            <div class="modes" role="tablist" aria-label="Timer mode">
+              <button role="tab" class="mode active" data-mode="focus" aria-selected="true">Focus</button>
+              <button role="tab" class="mode" data-mode="short" aria-selected="false">Short break</button>
+              <button role="tab" class="mode" data-mode="long" aria-selected="false">Long break</button>
+            </div>
+
+            <div class="dial">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="track" cx="100" cy="100" r="90"/>
+                <circle class="bar-ring" id="ring" cx="100" cy="100" r="90"/>
+              </svg>
+              <div class="dial-text">
+                <div class="time" id="time" aria-live="off">25:00</div>
+                <div class="state muted" id="state">Ready when you are</div>
+              </div>
+            </div>
+
+            <!-- edit time -->
+            <button class="edit-time" id="editBtn" type="button"> <span>Edit time</span></button>
+            <div class="time-edit" id="timeEdit" hidden>
+              <label>Hours <input type="number" id="editH" min="0" max="23" value="0"></label>
+              <label>Min <input type="number" id="editM" min="0" max="59" value="25"></label>
+              <label>Sec <input type="number" id="editS" min="0" max="59" value="0"></label>
+              <button class="btn btn-ivory btn-sm" id="editSave" type="button">Set</button>
+            </div>
+
+            <label class="task">
+              <span class="visually-hidden">What are you working on?</span>
+              <input type="text" id="taskInput" maxlength="48" placeholder="What are you working on?">
+            </label>
+
+            <div class="controls">
+              <button class="btn btn-ivory" id="startBtn">Start</button>
+              <button class="btn btn-ghost" id="resetBtn">Reset</button>
+            </div>
+            <div class="dots" id="dots" aria-label="Sessions completed today"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee invert" aria-hidden="true">
+      <div class="marquee-track">
+        <span>No streaks</span><span>No guilt</span><span>No notifications</span><span>No accounts</span><span>No noise</span>
+        <span>No streaks</span><span>No guilt</span><span>No notifications</span><span>No accounts</span><span>No noise</span>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <p class="eyebrow">Features</p>
+        <h2 class="h2">Less app.<br>More work.</h2>
+
+        <div class="bento">
+          <article class="card card-big reveal">
+            <h3>One timer. Zero noise.</h3>
+            <p>Open Hush, press start. That is the whole onboarding. No tutorial, no setup, no tour.</p>
+            <div class="art-timer" aria-hidden="true"><b>25:00</b><i></i></div>
+          </article>
+
+          <article class="card invert reveal">
+            <h3>Learns your rhythm</h3>
+            <p>See when your focus is strongest and plan around it.</p>
+            <div class="bars" aria-hidden="true"><i style="--h:35%"></i><i style="--h:60%"></i><i style="--h:85%"></i><i style="--h:100%"></i><i style="--h:70%"></i><i style="--h:45%"></i><i style="--h:25%"></i></div>
+          </article>
+
+          <article class="card reveal">
+            <h3>Quiet by default</h3>
+            <p>A soft tone at the end. That is all it ever says.</p>
+            <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+
+          <article class="card card-wide reveal">
+            <h3>Private on your device</h3>
+            <p>Your sessions and tasks stay with you. Nothing to sign up for, nothing to sell.</p>
+            <ul class="ticks">
+              <li>Works offline</li>
+              <li>No tracking</li>
+              <li>Export anytime</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="section numbers invert" aria-label="Hush in numbers">
+      <div class="wrap nums">
+        <div class="num reveal"><b data-count="1">1</b><span>tap to start</span></div>
+        <div class="num reveal"><b data-count="0">0</b><span>notifications</span></div>
+        <div class="num reveal"><b data-count="3">3</b><span>modes, that is it</span></div>
+        <div class="num reveal"><b data-count="25">25</b><span>minutes, by default</span></div>
+      </div>
+    </section>
+
+    <!-- How -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">Three steps.<br>The third is the work.</h2>
+        <ol class="steps">
+          <li class="reveal"><span class="step-n">01</span><div><h3>Name the task</h3><p>One line. What are you about to do? Writing it down makes it real.</p></div></li>
+          <li class="reveal"><span class="step-n">02</span><div><h3>Press start</h3><p>Twenty-five minutes, a soft ring that closes, and nothing else on screen.</p></div></li>
+          <li class="reveal"><span class="step-n">03</span><div><h3>Do the thing</h3><p>When the tone sounds, take a break. Then go again, or do not. No judgement.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing" id="pricing">
+      <div class="wrap">
+        <p class="eyebrow">Pricing</p>
+        <h2 class="h2">Honest pricing.</h2>
+
+        <div class="switch" role="group" aria-label="Billing period">
+          <button class="active" data-period="monthly" aria-pressed="true">Monthly</button>
+          <button data-period="yearly" aria-pressed="false">Yearly <em>save 20%</em></button>
+        </div>
+
+        <div class="plans">
+          <article class="plan reveal">
+            <h3>Free</h3>
+            <p class="price"><b>$0</b><span>forever</span></p>
+            <ul class="ticks">
+              <li>Focus and break timer</li>
+              <li>Today's sessions</li>
+              <li>Light and dark colors</li>
+            </ul>
+            <a href="#join" class="btn btn-line btn-block">Start free</a>
+          </article>
+
+          <article class="plan invert reveal">
+            <span class="tag">Most picked</span>
+            <h3>Pro</h3>
+            <p class="price"><b id="proPrice" data-monthly="5" data-yearly="4">$5</b><span id="proPer">per month</span></p>
+            <ul class="ticks">
+              <li>Everything in Free</li>
+              <li>Weekly rhythm insights</li>
+              <li>Custom session lengths</li>
+              <li>Export to CSV</li>
+            </ul>
+            <a href="#join" class="btn btn-ivory btn-block">Get early access</a>
+          </article>
+        </div>
+        <p class="small muted center">Yearly is billed once: $48 a year instead of $60.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap narrow">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2">Good questions.</h2>
+        <div class="faq" id="faq-list">
+          <div class="qa">
+            <button class="q" aria-expanded="false"><span>Is this a real product?</span><i></i></button>
+            <div class="a"><p>Hush is a concept project, built to show a landing page. The timer on this page works, but there is no app to download yet.</p></div>
+          </div>
+          <div class="qa">
+            <button class="q" aria-expanded="false"><span>Why 25 minutes?</span><i></i></button>
+            <div class="a"><p>It is a well-known default, long enough to get into the work and short enough to feel doable. Pro lets you change it.</p></div>
+          </div>
+          <div class="qa">
+            <button class="q" aria-expanded="false"><span>Will it send me reminders?</span><i></i></button>
+            <div class="a"><p>No. Hush never sends notifications. It only makes a soft sound when a session ends.</p></div>
+          </div>
+          <div class="qa">
+            <button class="q" aria-expanded="false"><span>Where is my data stored?</span><i></i></button>
+            <div class="a"><p>On your device. There are no accounts, so there is nothing for us to collect.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta invert" id="join">
+      <div class="wrap center">
+        <h2 class="mega small-mega">Ready<br>for quiet?</h2>
+        <p class="lead">Leave your email and we will tell you once, when Hush is ready.</p>
+        <form class="join-form" id="joinForm" novalidate>
+          <input type="email" id="joinEmail" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+          <button class="btn btn-ivory" type="submit">Notify me</button>
+        </form>
+        <p class="form-msg" id="joinMsg" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a href="#top" class="logo">hush<span>.</span></a>
+      <p class="small muted">A portfolio concept project. &copy; <span id="year">2026</span></p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#top">Home</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- full-screen alarm -->
+  <div class="alarm invert" id="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alarmTitle" aria-hidden="true">
+    <div class="alarm-inner">
+      <svg class="alarm-check" viewBox="0 0 80 80" width="88" height="88" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/>
+      </svg>
+      <h2 class="mega small-mega" id="alarmTitle">Congratulations!</h2>
+      <p class="lead" id="alarmText"></p>
+      <div class="row">
+        <button class="btn btn-ivory" id="alarmNext" type="button">Start break</button>
+        <button class="btn btn-ghost" id="alarmClose" type="button">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
