@@ -800,6 +800,10 @@ const SOUNDS = {
   fire:    { label: "Fireplace",    noise: "pink",  boost: 0.9, filters: [["bandpass", 400, 0.5]], sweep: { rate: 0.2, range: 150 } },
   stream:  { label: "Forest stream",noise: "white", boost: 0.6, filters: [["highpass", 1000], ["lowpass", 5000]] },
   fan:     { label: "Box fan",      noise: "white", boost: 0.4, filters: [["lowpass", 1500]] },
+  // បន្ថែមប្រភេទសំឡេងថ្មីៗ៖
+cafe: { label: "Coffee shop", noise: "pink", boost: 0.6, filters: [["bandpass", 800, 0.7]] },
+train: { label: "Train ride", noise: "brown", boost: 1.1, filters: [["lowpass", 400]], wave: { rate: 0.15, depth: 0.5 } },
+birds: { label: "Morning birds", noise: "white", boost: 0.4, filters: [["highpass", 3000], ["lowpass", 6000]], sweep: { rate: 0.5, range: 500 } }
 };
 
 function initSounds() {
