@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" href="assets/Hush.png" type="image/png">
-  <title>Hush | A calm focus timer</title>
+  <link rel="icon" href="img/Hush.png" type="image/png">
+  <title>Hush</title>
   <meta name="description" content="Hush is a calm focus timer. One tap to start, nothing to configure, nothing that shouts at you.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
       <a href="#top" class="logo">hush<span>.</span></a>
       <nav class="links" id="links" aria-label="Main">
         <a href="#top">Home</a>
+        <a href="#tools">Tools</a>
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
@@ -101,6 +102,87 @@
       </div>
     </div>
 
+    <!-- Tools -->
+    <section class="section" id="tools">
+      <div class="wrap">
+        <p class="eyebrow">Workspace</p>
+        <h2 class="h2">A few tools.<br>All of them quiet.</h2>
+
+        <div class="tools reveal">
+          <div class="tool-tabs" role="tablist" aria-label="Tools">
+            <button class="tool-tab active" role="tab" data-tab="tasks" aria-selected="true" type="button">Tasks</button>
+            <button class="tool-tab" role="tab" data-tab="plan" aria-selected="false" type="button">Plan</button>
+            <button class="tool-tab" role="tab" data-tab="stats" aria-selected="false" type="button">Stats</button>
+            <button class="tool-tab" role="tab" data-tab="sounds" aria-selected="false" type="button">Sounds</button>
+          </div>
+
+          <!-- Tasks -->
+          <div class="tool-panel" id="panel-tasks" data-panel="tasks" role="tabpanel">
+            <form class="add-row" id="taskForm" autocomplete="off">
+              <input type="text" id="taskNew" maxlength="80" placeholder="What needs doing today?" aria-label="New task">
+              <button class="btn btn-solid btn-sm" type="submit">Add</button>
+            </form>
+            <ul class="todo-list" id="taskList"></ul>
+            <div class="panel-foot">
+              <span class="small muted" id="taskCount"></span>
+              <button class="link-btn" id="taskClear" type="button" hidden>Clear done</button>
+            </div>
+            <p class="panel-note">Press the play button on a task to send it to the timer. Every finished focus session is counted on it.</p>
+          </div>
+
+          <!-- Plan -->
+          <div class="tool-panel" id="panel-plan" data-panel="plan" role="tabpanel" hidden>
+            <div class="panel-head">
+              <h3 id="planDate"></h3>
+              <span class="small muted" id="planCount"></span>
+            </div>
+            <form class="add-row" id="planForm" autocomplete="off">
+              <input type="time" id="planTime" aria-label="Time">
+              <input type="text" id="planText" maxlength="80" placeholder="What is planned?" aria-label="Plan item">
+              <button class="btn btn-solid btn-sm" type="submit">Add</button>
+            </form>
+            <ul class="plan-list" id="planList"></ul>
+            <p class="panel-note">Your plan for today. Unfinished items move to tomorrow, finished ones clear themselves.</p>
+          </div>
+
+          <!-- Stats -->
+          <div class="tool-panel" id="panel-stats" data-panel="stats" role="tabpanel" hidden>
+            <div class="stat-tiles">
+              <div class="tile"><b id="statSessions">0</b><span>sessions today</span></div>
+              <div class="tile"><b id="statMinutes">0m</b><span>focused today</span></div>
+              <div class="tile"><b id="statWeek">0m</b><span>last 7 days</span></div>
+            </div>
+            <div class="week" id="weekChart" role="group" aria-label="Focus minutes per day, last 7 days"></div>
+            <p class="panel-note" id="bestHour"></p>
+            <div class="panel-foot">
+              <button class="link-btn" id="statExport" type="button">Export CSV</button>
+              <button class="link-btn" id="statReset" type="button">Reset stats</button>
+            </div>
+          </div>
+
+          <!-- Sounds -->
+          <div class="tool-panel" id="panel-sounds" data-panel="sounds" role="tabpanel" hidden>
+            <p class="panel-lead">Soft background sounds, made right in your browser. No files, no streaming.</p>
+            <div class="sound-kinds" id="soundKinds" role="group" aria-label="Sound"></div>
+            <div class="sound-row">
+              <button class="btn btn-solid" id="soundToggle" aria-pressed="false" type="button">Play</button>
+              <label class="vol"><span>Volume</span><input type="range" id="soundVolume" min="0" max="100" value="50"></label>
+            </div>
+            <label class="check-line"><input type="checkbox" id="soundFollow"> Play only while the focus timer is running</label>
+
+            <!-- Music (filled from the MUSIC list in js/main.js, hidden when the list is empty) -->
+            <div class="music" id="music" hidden>
+              <p class="eyebrow">Music</p>
+              <div class="sound-kinds" id="musicList" role="group" aria-label="Music"></div>
+              <div class="music-player" id="musicPlayer"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="small muted tools-note">Everything here is saved in this browser. Nothing leaves your device.</p>
+      </div>
+    </section>
+
     <!-- Features -->
     <section class="section" id="features">
       <div class="wrap">
@@ -180,7 +262,7 @@
             <ul class="ticks">
               <li>Focus and break timer</li>
               <li>Today's sessions</li>
-              <li>Light and dark colors</li>
+              <li>Calm dark interface</li>
             </ul>
             <a href="#join" class="btn btn-line btn-block">Start free</a>
           </article>
@@ -234,7 +316,8 @@
         <h2 class="mega small-mega">Ready<br>for quiet?</h2>
         <p class="lead">Leave your email and we will tell you once, when Hush is ready.</p>
         <form class="join-form" id="joinForm" novalidate>
-          <input type="email" id="joinEmail" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+          <input type="email" id="joinEmail" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
           <button class="btn btn-ivory" type="submit">Notify me</button>
         </form>
         <p class="form-msg" id="joinMsg" role="status"></p>
@@ -251,6 +334,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         <a href="#top">Home</a>
+        <a href="#tools">Tools</a>
       </nav>
     </div>
   </footer>
