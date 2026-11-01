@@ -1,27 +1,79 @@
 # Hush
 
-A landing page for a calm focus timer. Built with plain HTML, CSS and JavaScript, no frameworks and no images.
+Hush is a calm, distraction-free focus timer for people who want to work
+without noisy notifications, streaks, or unnecessary setup. It is a responsive
+landing page and interactive concept project built with plain HTML, CSS, and
+JavaScript.
 
-The timer in the hero is real: start, pause, reset, switch between focus and break modes, and finish a session.
+The timer in the hero is fully interactive: start, pause, reset, switch between
+focus and break modes, track completed sessions, and finish a focus session.
 
 ## Features
-- Working focus timer (25 / 5 / 15 minutes) with a progress ring and session dots
-- Press **Space** to start or pause, **Enter** in the task box to start
-- Swap-colors button that flips Charcoal and Pale Ivory (remembered in localStorage)
-- Monthly / yearly pricing toggle
-- FAQ accordion, email form with validation, count-up numbers, scroll reveal
-- Responsive from phone to desktop, respects reduced-motion settings
 
-## Run it
-Open the folder in VS Code, right-click `index.html`, choose "Open with Live Server".
+- Focus timer with focus, short-break, and long-break modes
+- Progress ring and completed-session indicators
+- Custom focus and break durations
+- Task list with the ability to send a task directly to the timer
+- Daily focus statistics and weekly focus overview
+- Planning tool for scheduling tasks
+- Ambient sounds and music controls
+- Keyboard shortcuts: press **Space** to start or pause, or **Enter** in the
+  task field to start
+- Color-swap theme using Charcoal and Pale Ivory, persisted with `localStorage`
+- Monthly and yearly pricing toggle
+- FAQ accordion and validated email form
+- Count-up statistics and scroll-reveal animations
+- Responsive layout for mobile, tablet, and desktop
+- Reduced-motion support for accessibility
 
-## Colors
+## Tech Stack
+
+- HTML5
+- CSS3 with custom properties and responsive layouts
+- Vanilla JavaScript
+- No frameworks or build tools
+
+## Getting Started
+
+### Run locally
+
+1. Clone or download this repository.
+2. Open the project folder in VS Code.
+3. Right-click `index.html` and select **Open with Live Server**.
+
+You can also open `index.html` directly in a browser, although a local server
+is recommended for the best development experience.
+
+## Project Structure
+
+```text
+.
+├── index.html       # Page structure and content
+├── css/
+│   └── style.css    # Layout, components, themes, and responsive styles
+├── js/
+│   └── main.js      # Timer and interactive behavior
+├── assets/
+│   └── Hush.png     # Project icon
+└── README.md
+```
+
+## Color Palette
+
 | Name | Hex |
 |------|-----|
 | Charcoal | `#2A2529` |
 | Pale Ivory | `#F3F0E7` |
 
-Everything else is a tint of these two. They are CSS variables at the top of `css/style.css`.
+The rest of the interface uses tints of these two colors. They are defined as
+CSS variables at the top of `css/style.css`.
 
-## Notes
-This is a concept project. The email form does not send anything.
+## Project Status
+
+Hush is currently a concept project. The timer and front-end interactions work
+in the browser, but there is no separate app or backend yet. The email form
+validates input locally and does not send or store submissions.
+
+## License
+
+This project is available for learning and portfolio purposes.
