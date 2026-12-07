@@ -400,10 +400,7 @@ function initFaq() {
 
 /* ------------------------------------------------------------------
    Email form (sent to Formspree)
-   Paste your own form link below: formspree.io > your form > "Integration"
 ------------------------------------------------------------------ */
-const FORMSPREE_URL = "https://formspree.io/f/YOUR_FORM_ID";
-
 function initForm() {
   const form = $("#joinForm");
   if (!form) return;
@@ -418,15 +415,10 @@ function initForm() {
       say("That email does not look right. Try again?");
       return;
     }
-    if (FORMSPREE_URL.includes("YOUR_FORM_ID")) {
-      say("The form is not connected yet. Add your Formspree link in js/main.js.");
-      return;
-    }
-
     button.disabled = true;
     say("Sending...");
     try {
-      const res = await fetch(FORMSPREE_URL, {
+      const res = await fetch(form.action, {
         method: "POST",
         headers: { "Accept": "application/json" },
         body: new FormData(form)

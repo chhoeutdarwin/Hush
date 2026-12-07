@@ -152,7 +152,7 @@ h3 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-s
 .dots i.done { background: var(--ink); border-color: var(--ink); transform: scale(1.15); }
 
 /* ---------- edit time ---------- */
-.edit-time { display: block; margin: -6px auto 16px; font-size: 1.3rem; font-weight: 600; opacity: .65; text-decoration: underline; text-underline-offset: 3px; transition: opacity .2s; }
+.edit-time { display: block; margin: -6px auto 16px; font-family: var(--display); font-size: 1.3rem; font-weight: 700; opacity: .65; text-decoration: underline; text-underline-offset: 3px; transition: opacity .2s; }
 .edit-time:hover { opacity: 1; }
 .time-edit { display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin-bottom: 16px; }
 .time-edit[hidden] { display: none; }
