@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="img/Hush.png" type="image/png">
+  <meta name="theme-color" content="#2A2529">
+  <link rel="icon" href="assets/Hush.png" type="image/png">
   <title>Hush</title>
   <meta name="description" content="Hush is a calm focus timer. One tap to start, nothing to configure, nothing that shouts at you.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,11 +70,14 @@
             </div>
 
             <!-- edit time -->
-            <button class="edit-time" id="editBtn" type="button"> <span>Edit Time</span></button>
+            <button class="edit-time" id="editBtn" type="button" aria-expanded="false" aria-controls="timeEdit">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Edit time</span>
+            </button>
             <div class="time-edit" id="timeEdit" hidden>
-              <label>Hours <input type="number" id="editH" min="0" max="23" value="0"></label>
-              <label>Min <input type="number" id="editM" min="0" max="59" value="25"></label>
-              <label>Sec <input type="number" id="editS" min="0" max="59" value="0"></label>
+              <label><span>Hours</span><input type="number" id="editH" min="0" max="23" value="0" inputmode="numeric"></label>
+              <label><span>Min</span><input type="number" id="editM" min="0" max="59" value="25" inputmode="numeric"></label>
+              <label><span>Sec</span><input type="number" id="editS" min="0" max="59" value="0" inputmode="numeric"></label>
               <button class="btn btn-ivory btn-sm" id="editSave" type="button">Set</button>
             </div>
 
@@ -314,6 +317,6 @@
   </div>
 
   <div class="toast" id="toast" role="status"></div>
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -77,7 +77,8 @@ function initMenu() {
 
 /* ------------------------------------------------------------------
    Focus timer (the real thing)
-   - Edit time (hours / minutes / seconds) per mode, saved in the browser
+   - Edit time (hours / minutes / seconds) per mode, for this visit only.
+     Every refresh goes back to 25 / 5 / 15 minutes.
    - Full-screen alert + sound when the time is up
    The end time is stored, so the countdown stays correct even if the
    browser slows down a background tab.
@@ -90,11 +91,15 @@ function initTimer() {
   const NAME = { focus: "focus session", short: "short break", long: "long break" };
   const CIRC = 2 * Math.PI * 90;
 
-  // durations in seconds (saved in the browser)
+  // durations in seconds. Edited times live only until the page is refreshed.
   const DEFAULTS = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
-  let SECS = { ...DEFAULTS };
-  try { SECS = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("hush-secs") || "{}") }; } catch (e) {}
-  const save = () => { try { localStorage.setItem("hush-secs", JSON.stringify(SECS)); } catch (e) {} };
+  const SECS = { ...DEFAULTS };
+
+  // clean up values that older versions saved in the browser
+  try {
+    localStorage.removeItem("hush-secs");
+    localStorage.removeItem("hush-focus-default-25");
+  } catch (e) {}
 
   const timeEl = $("#time");
   const stateEl = $("#state");
@@ -257,16 +262,19 @@ function initTimer() {
     inM.value = Math.floor((s % 3600) / 60);
     inS.value = s % 60;
     editBox.hidden = false;
+    if (editBtn) editBtn.setAttribute("aria-expanded", "true");
     inM.focus(); inM.select();
   }
-  function closeEdit() { if (editBox) editBox.hidden = true; }
+  function closeEdit() {
+    if (editBox) editBox.hidden = true;
+    if (editBtn) editBtn.setAttribute("aria-expanded", "false");
+  }
 
   const num = (el, max) => Math.min(max, Math.max(0, parseInt(el.value, 10) || 0));
   function saveEdit() {
     const secs = num(inH, 23) * 3600 + num(inM, 59) * 60 + num(inS, 59);
     if (secs < 1) { toast("Pick at least 1 second"); return; }
-    SECS[mode] = secs;
-    save();
+    SECS[mode] = secs;          // kept in memory only, a refresh goes back to the default
     setMode(mode);
     toast("Time set to " + fmt(secs));
   }
@@ -290,6 +298,8 @@ function initTimer() {
   startBtn.addEventListener("click", () => (tick ? pause() : start()));
   resetBtn.addEventListener("click", () => {
     stop();
+    SECS[mode] = DEFAULTS[mode];
+    total = SECS[mode];
     left = total;
     stateEl.textContent = "Ready when you are";
     draw();
@@ -775,27 +785,28 @@ function initStats() {
      boost:   how loud it is compared to the others
 ------------------------------------------------------------------ */
 const SOUNDS = {
-  // សំឡេងបែប Color Noise មូលដ្ឋាន
+  // Basic color noises
   brown: { label: "Brown noise", noise: "brown", boost: 1 },
   white: { label: "White noise", noise: "white", boost: 0.3 },
   pink:  { label: "Pink noise",  noise: "pink",  boost: 0.7 },
-  
-  // សំឡេងធម្មជាតិ និងបរិយាកាសល្បីៗ
+
+  // Nature and ambience
   rain:  { label: "Soft rain",   noise: "white", boost: 0.5, filters: [["highpass", 600], ["lowpass", 7000]] },
   ocean: { label: "Ocean waves", noise: "brown", boost: 1.2, filters: [["lowpass", 900]], wave: { rate: 0.1, depth: 0.8 } },
   wind:  { label: "Wind",        noise: "pink",  boost: 0.8, filters: [["bandpass", 600, 0.9]], sweep: { rate: 0.07, range: 350 } },
   hum:   { label: "Deep hum",    tones: [110, 110.6, 165.2, 220.3], boost: 0.5 },
   snow:  { label: "Red noise",   noise: "brown", boost: 1.5, filters: [["lowpass", 300]] },
 
-  // បន្ថែមថ្មី (សំឡេងល្បីៗសម្រាប់គេង និងសម្រាកលំហែ)៖
-  thunder: { label: "Thunderstorm", noise: "brown", boost: 1.4, filters: [["lowpass", 250]], wave: { rate: 0.05, depth: 0.9 } },
-  fire:    { label: "Fireplace",    noise: "pink",  boost: 0.9, filters: [["bandpass", 400, 0.5]], sweep: { rate: 0.2, range: 150 } },
-  stream:  { label: "Forest stream",noise: "white", boost: 0.6, filters: [["highpass", 1000], ["lowpass", 5000]] },
-  fan:     { label: "Box fan",      noise: "white", boost: 0.4, filters: [["lowpass", 1500]] },
-  // បន្ថែមប្រភេទសំឡេងថ្មីៗ៖
-cafe: { label: "Coffee shop", noise: "pink", boost: 0.6, filters: [["bandpass", 800, 0.7]] },
-train: { label: "Train ride", noise: "brown", boost: 1.1, filters: [["lowpass", 400]], wave: { rate: 0.15, depth: 0.5 } },
-birds: { label: "Morning birds", noise: "white", boost: 0.4, filters: [["highpass", 3000], ["lowpass", 6000]], sweep: { rate: 0.5, range: 500 } }
+  // Sleep and relax
+  thunder: { label: "Thunderstorm",  noise: "brown", boost: 1.4, filters: [["lowpass", 250]], wave: { rate: 0.05, depth: 0.9 } },
+  fire:    { label: "Fireplace",     noise: "pink",  boost: 0.9, filters: [["bandpass", 400, 0.5]], sweep: { rate: 0.2, range: 150 } },
+  stream:  { label: "Forest stream", noise: "white", boost: 0.6, filters: [["highpass", 1000], ["lowpass", 5000]] },
+  fan:     { label: "Box fan",       noise: "white", boost: 0.4, filters: [["lowpass", 1500]] },
+
+  // More
+  cafe:  { label: "Coffee shop",   noise: "pink",  boost: 0.6, filters: [["bandpass", 800, 0.7]] },
+  train: { label: "Train ride",    noise: "brown", boost: 1.1, filters: [["lowpass", 400]], wave: { rate: 0.15, depth: 0.5 } },
+  birds: { label: "Morning birds", noise: "white", boost: 0.4, filters: [["highpass", 3000], ["lowpass", 6000]], sweep: { rate: 0.5, range: 500 } }
 };
 
 function initSounds() {
